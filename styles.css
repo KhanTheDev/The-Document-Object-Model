@@ -101,4 +101,26 @@ footer {
     background-color: #333;
     color: white;
     margin-top: 2rem;
+}
+
+.counter-section {
+    background-color: white;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.counter-section p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+#counter {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+body.scrolled {
+    background-color: #e8f4f8;
 } 
