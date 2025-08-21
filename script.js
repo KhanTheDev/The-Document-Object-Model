@@ -130,4 +130,167 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
+    // Add new functionality: task manager with iteration
+    const taskSection = document.createElement('section');
+    taskSection.className = 'task-section';
+    taskSection.innerHTML = `
+        <h2>Task Manager</h2>
+        <div class="task-input">
+            <input type="text" id="taskInput" placeholder="Enter a new task">
+            <button id="addTaskBtn">Add Task</button>
+        </div>
+        <ul id="taskList">
+            <li class="task-item">
+                <span class="task-text">Sample task 1</span>
+                <button class="delete-btn">Delete</button>
+            </li>
+            <li class="task-item">
+                <span class="task-text">Sample task 2</span>
+                <button class="delete-btn">Delete</button>
+            </li>
+        </ul>
+        <div class="task-stats">
+            <p>Total tasks: <span id="taskCount">2</span></p>
+            <button id="clearAllBtn">Clear All</button>
+        </div>
+    `;
+    
+    // Insert task section after counter section
+    const counterSection = document.querySelector('.counter-section');
+    counterSection.parentNode.insertBefore(taskSection, counterSection.nextSibling);
+    
+    // Task management functionality
+    const taskInput = document.getElementById('taskInput');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const taskList = document.getElementById('taskList');
+    const taskCount = document.getElementById('taskCount');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    
+    // Add new task
+    addTaskBtn.addEventListener('click', function() {
+        const taskText = taskInput.value.trim();
+        if (taskText) {
+            addNewTask(taskText);
+            taskInput.value = '';
+            updateTaskCount();
+        }
+    });
+    
+    // Enter key support for task input
+    taskInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            addTaskBtn.click();
+        }
+    });
+    
+    // Function to add new task using createElement and appendChild
+    function addNewTask(text) {
+        const taskItem = document.createElement('li');
+        taskItem.className = 'task-item';
+        
+        const taskSpan = document.createElement('span');
+        taskSpan.className = 'task-text';
+        taskSpan.textContent = text;
+        
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.textContent = 'Delete';
+        
+        // Add click event to delete button
+        deleteBtn.addEventListener('click', function() {
+            // Use parent-child relationship to remove task
+            const parentLi = this.parentNode;
+            parentLi.parentNode.removeChild(parentLi);
+            updateTaskCount();
+        });
+        
+        taskItem.appendChild(taskSpan);
+        taskItem.appendChild(deleteBtn);
+        taskList.appendChild(taskItem);
+    }
+    
+    // Update task count by iterating over task list
+    function updateTaskCount() {
+        const taskItems = taskList.querySelectorAll('.task-item');
+        taskCount.textContent = taskItems.length;
+        
+        // Iterate over all tasks to update their appearance
+        taskItems.forEach((item, index) => {
+            // Use parent-child-sibling navigation
+            const taskText = item.querySelector('.task-text');
+            const deleteBtn = item.querySelector('.delete-btn');
+            
+            // Add alternating background colors
+            if (index % 2 === 0) {
+                item.style.backgroundColor = '#f8f9fa';
+            } else {
+                item.style.backgroundColor = '#e9ecef';
+            }
+            
+            // Add task number using sibling navigation
+            if (taskText) {
+                taskText.setAttribute('data-task-number', index + 1);
+            }
+        });
+    }
+    
+    // Clear all tasks
+    clearAllBtn.addEventListener('click', function() {
+        // Use iteration to clear all tasks
+        const taskItems = taskList.querySelectorAll('.task-item');
+        taskItems.forEach(item => {
+            item.remove();
+        });
+        updateTaskCount();
+    });
+    
+    // Add click events to existing sample tasks
+    const existingDeleteBtns = taskList.querySelectorAll('.delete-btn');
+    existingDeleteBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const parentLi = this.parentNode;
+            parentLi.parentNode.removeChild(parentLi);
+            updateTaskCount();
+        });
+    });
+    
+    // Initialize task count
+    updateTaskCount();
+    
+    // Add new functionality: DOM navigation demo
+    const navSection = document.createElement('section');
+    navSection.className = 'nav-section';
+    navSection.innerHTML = `
+        <h2>DOM Navigation Demo</h2>
+        <div class="nav-demo">
+            <p>Click on any element below to see its DOM relationships:</p>
+            <div id="navContainer">
+                <span id="navSpan">This is a span element</span>
+                <p id="navParagraph">This is a paragraph</p>
+                <button id="navButton">This is a button</button>
+            </div>
+            <div id="navInfo"></div>
+        </div>
+    `;
+    
+    // Insert navigation section after task section
+    taskSection.parentNode.insertBefore(navSection, taskSection.nextSibling);
+    
+    // DOM navigation functionality
+    const navContainer = document.getElementById('navContainer');
+    const navInfo = document.getElementById('navInfo');
+    
+    // Add click events to demonstrate parent-child-sibling relationships
+    navContainer.addEventListener('click', function(e) {
+        const element = e.target;
+        const info = `
+            <h4>Element: ${element.tagName.toLowerCase()}</h4>
+            <p><strong>Parent:</strong> ${element.parentNode.tagName.toLowerCase()}</p>
+            <p><strong>First Child:</strong> ${element.firstElementChild ? element.firstElementChild.tagName.toLowerCase() : 'None'}</p>
+            <p><strong>Next Sibling:</strong> ${element.nextElementSibling ? element.nextElementSibling.tagName.toLowerCase() : 'None'}</p>
+            <p><strong>Previous Sibling:</strong> ${element.previousElementSibling ? element.previousElementSibling.tagName.toLowerCase() : 'None'}</p>
+        `;
+        navInfo.innerHTML = info;
+    });
+    
 }); 
