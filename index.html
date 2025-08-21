@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>DOM Practice Application</h1>
+        <p>Learn DOM manipulation with this interactive app</p>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <h2>User Information Form</h2>
+            <form id="userForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" min="1" max="120">
+                </div>
+                
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+
+        <section class="display-section">
+            <h2>Submitted Information</h2>
+            <div id="userInfo"></div>
+        </section>
+
+        <section class="interactive-section">
+            <h2>Interactive Elements</h2>
+            <button id="colorBtn">Change Background Color</button>
+            <button id="addItemBtn">Add New Item</button>
+            <ul id="itemList">
+                <li>Sample item 1</li>
+                <li>Sample item 2</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 DOM Practice App</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
