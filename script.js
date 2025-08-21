@@ -293,4 +293,155 @@ document.addEventListener('DOMContentLoaded', function() {
         navInfo.innerHTML = info;
     });
     
+    // Add final functionality: DocumentFragment templating demo
+    const templateSection = document.createElement('section');
+    templateSection.className = 'template-section';
+    templateSection.innerHTML = `
+        <h2>DocumentFragment Templating Demo</h2>
+        <div class="template-controls">
+            <button id="addTemplateBtn">Add Template Item</button>
+            <button id="clearTemplateBtn">Clear All</button>
+        </div>
+        <div id="templateContainer"></div>
+        <div class="template-info">
+            <p>This section demonstrates DocumentFragment for efficient DOM manipulation</p>
+        </div>
+    `;
+    
+    // Insert template section after navigation section
+    navSection.parentNode.insertBefore(templateSection, navSection.nextSibling);
+    
+    // DocumentFragment functionality
+    const addTemplateBtn = document.getElementById('addTemplateBtn');
+    const clearTemplateBtn = document.getElementById('clearTemplateBtn');
+    const templateContainer = document.getElementById('templateContainer');
+    
+    // Template data for demonstration
+    const templateData = [
+        { title: 'Template Item 1', description: 'This is created using DocumentFragment', color: '#007bff' },
+        { title: 'Template Item 2', description: 'Efficient DOM manipulation technique', color: '#28a745' },
+        { title: 'Template Item 3', description: 'Better performance than direct DOM manipulation', color: '#ffc107' }
+    ];
+    
+    let currentTemplateIndex = 0;
+    
+    // Function to create template items using DocumentFragment
+    function createTemplateItems() {
+        // Create DocumentFragment for efficient DOM manipulation
+        const fragment = document.createDocumentFragment();
+        
+        // Add multiple items to the fragment
+        for (let i = 0; i < 3; i++) {
+            const item = createTemplateItem(templateData[currentTemplateIndex % templateData.length]);
+            fragment.appendChild(item);
+            currentTemplateIndex++;
+        }
+        
+        // Append all items at once (more efficient than individual appends)
+        templateContainer.appendChild(fragment);
+    }
+    
+    // Function to create individual template item
+    function createTemplateItem(data) {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'template-item';
+        itemDiv.style.borderLeftColor = data.color;
+        
+        const title = document.createElement('h4');
+        title.textContent = data.title;
+        
+        const description = document.createElement('p');
+        description.textContent = data.description;
+        
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remove';
+        removeBtn.className = 'remove-template-btn';
+        removeBtn.addEventListener('click', function() {
+            itemDiv.remove();
+        });
+        
+        itemDiv.appendChild(title);
+        itemDiv.appendChild(description);
+        itemDiv.appendChild(removeBtn);
+        
+        return itemDiv;
+    }
+    
+    // Add template items button
+    addTemplateBtn.addEventListener('click', createTemplateItems);
+    
+    // Clear template items button
+    clearTemplateBtn.addEventListener('click', function() {
+        templateContainer.innerHTML = '';
+        currentTemplateIndex = 0;
+    });
+    
+    // Add initial template items
+    createTemplateItems();
+    
+    // Final enhancement: add keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Ctrl/Cmd + Enter to submit form
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            const submitBtn = document.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.click();
+        }
+        
+        // Ctrl/Cmd + T to add template items
+        if ((e.ctrlKey || e.metaKey) && e.key === 't') {
+            e.preventDefault();
+            addTemplateBtn.click();
+        }
+        
+        // Ctrl/Cmd + K to clear all template items
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            clearTemplateBtn.click();
+        }
+    });
+    
+    // Add performance monitoring
+    const performanceSection = document.createElement('section');
+    performanceSection.className = 'performance-section';
+    performanceSection.innerHTML = `
+        <h2>Performance & Statistics</h2>
+        <div class="performance-info">
+            <p><strong>DOM Elements:</strong> <span id="elementCount">0</span></p>
+            <p><strong>Event Listeners:</strong> <span id="eventCount">0</span></p>
+            <p><strong>Page Load Time:</strong> <span id="loadTime">0</span>ms</p>
+        </div>
+    `;
+    
+    // Insert performance section at the end
+    const main = document.querySelector('main');
+    main.appendChild(performanceSection);
+    
+    // Update performance stats
+    function updatePerformanceStats() {
+        const elementCount = document.querySelectorAll('*').length;
+        const eventCount = document.querySelectorAll('button, input, form').length;
+        const loadTime = performance.now().toFixed(2);
+        
+        document.getElementById('elementCount').textContent = elementCount;
+        document.getElementById('eventCount').textContent = eventCount;
+        document.getElementById('loadTime').textContent = loadTime;
+    }
+    
+    // Update stats after a short delay to ensure all elements are loaded
+    setTimeout(updatePerformanceStats, 100);
+    
+    // Final error handling and validation
+    window.addEventListener('error', function(e) {
+        console.error('Application error:', e.error);
+        // Gracefully handle any errors
+    });
+    
+    // Ensure all required elements exist
+    const requiredElements = ['userForm', 'userInfo', 'colorBtn', 'addItemBtn', 'itemList'];
+    requiredElements.forEach(id => {
+        if (!document.getElementById(id)) {
+            console.warn(`Required element with id '${id}' not found`);
+        }
+    });
+    
 }); 
