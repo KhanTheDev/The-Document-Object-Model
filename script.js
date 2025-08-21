@@ -156,7 +156,6 @@ document.addEventListener('DOMContentLoaded', function() {
     `;
     
     // Insert task section after counter section
-    const counterSection = document.querySelector('.counter-section');
     counterSection.parentNode.insertBefore(taskSection, counterSection.nextSibling);
     
     // Task management functionality
