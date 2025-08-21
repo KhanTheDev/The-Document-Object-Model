@@ -123,4 +123,107 @@ footer {
 
 body.scrolled {
     background-color: #e8f4f8;
+}
+
+.task-section {
+    background-color: white;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.task-input {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.task-input input {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+    border-left: 3px solid #28a745;
+}
+
+.task-text {
+    flex: 1;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.task-stats {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #dee2e6;
+}
+
+.nav-section {
+    background-color: white;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-demo {
+    margin-top: 1rem;
+}
+
+#navContainer {
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+#navContainer span,
+#navContainer p,
+#navContainer button {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#navContainer span:hover,
+#navContainer p:hover,
+#navContainer button:hover {
+    background-color: #e9ecef;
+}
+
+#navInfo {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #e9ecef;
+    border-radius: 4px;
+}
+
+#navInfo h4 {
+    margin-bottom: 0.5rem;
+    color: #495057;
+}
+
+#navInfo p {
+    margin-bottom: 0.25rem;
 } 
